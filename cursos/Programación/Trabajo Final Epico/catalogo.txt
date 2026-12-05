@@ -1,0 +1,6 @@
+5
+104;Fuente de poder 500W;Energia;12;34990
+101;Cable HDMI 2.0;Conectividad;45;5990
+109;Multimetro Digital;Medicion;8;24990
+102;Pasta Termica 4g;Refrigeracion;30;4500
+107;Soldador Cautin 60W;Taller;6;15990
