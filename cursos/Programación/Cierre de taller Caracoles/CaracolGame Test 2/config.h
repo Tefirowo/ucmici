@@ -1,0 +1,15 @@
+#ifndef CARACOL_GAME_CONFIG_H
+#define CARACOL_GAME_CONFIG_H
+
+#define GAME_TITLE "La Gran Carrera de Caracoles"
+#define GAME_WIDTH 1440
+#define GAME_HEIGHT 900
+#define SNAIL_COUNT 5
+#define ROUND_COUNT 5
+#define MIN_ADVANCE_CM 1
+#define MAX_ADVANCE_CM 10
+#define NORMAL_TRACK_LENGTH_CM 100
+#define NAME_CAPACITY 24
+#define SEED_TEXT_CAPACITY 32
+
+#endif
