@@ -97,7 +97,8 @@ oscuro separado de la pista: tres haces móviles apuntan al siguiente puesto ant
 finalista. Los ganadores miran de frente y sus duendes quedan debajo. 28 espectadores rodean el
 escenario, principalmente en los costados y el fondo para mantener despejado el podio; sus camisetas
 usan colores más vivos. Al aparecer el primer lugar, algunos aplauden y otros saltan. Después se
-entrega un diploma con el nombre del ganador, sus resultados y la clasificación.
+entrega un diploma con el nombre del ganador, sus resultados y la clasificación, acompañado de una
+lluvia breve de confeti con colores aleatorios.
 
 ### Herramientas de prueba
 

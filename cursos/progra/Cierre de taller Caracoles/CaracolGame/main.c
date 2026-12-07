@@ -665,6 +665,7 @@ static void update_app(App *app, Renderer *r, AudioManager *audio, float dt)
             break;
         case APP_FINAL:
             app->final_tada_played = 0;
+            renderer_confetti_burst(r, app->race.seed);
             audio_manager_play_sfx(audio, SFX_APPLAUSE);
             break;
         default:

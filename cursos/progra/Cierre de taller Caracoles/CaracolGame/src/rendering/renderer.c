@@ -75,6 +75,68 @@ static void create_target(Renderer *r)
     SetTextureFilter(r->rt.texture, TEXTURE_FILTER_POINT);
 }
 
+static void confetti_update(Renderer *r, float dt)
+{
+    const float gravity = 220.0f;
+    int i = 0;
+    while (i < r->confetti_count) {
+        ConfettiParticle *p = &r->confetti[i];
+        p->life -= dt;
+        p->velocity.y += gravity * dt;
+        p->pos.x += p->velocity.x * dt;
+        p->pos.y += p->velocity.y * dt;
+        p->angle += p->spin * dt;
+        if (p->life <= 0.0f || p->pos.y > (float)r->win_h + 32.0f ||
+            p->pos.x < -32.0f || p->pos.x > (float)r->win_w + 32.0f) {
+            r->confetti[i] = r->confetti[--r->confetti_count];
+            continue;
+        }
+        i++;
+    }
+}
+
+static void draw_confetti(const Renderer *r)
+{
+    int i;
+    for (i = 0; i < r->confetti_count; i++) {
+        const ConfettiParticle *p = &r->confetti[i];
+        Color color = p->color;
+        Rectangle piece = { p->pos.x, p->pos.y, p->width, p->height };
+        Vector2 center = { p->width * 0.5f, p->height * 0.5f };
+        if (p->life < 0.6f)
+            color.a = (unsigned char)(255.0f * p->life / 0.6f);
+        DrawRectanglePro(piece, center, p->angle, color);
+    }
+}
+
+void renderer_confetti_burst(Renderer *r, uint64_t seed)
+{
+    static const Color colors[] = {
+        { 255,  65,  80, 255 }, { 255, 195,  45, 255 },
+        {  55, 205, 115, 255 }, {  55, 155, 255, 255 },
+        { 205,  85, 235, 255 }, { 255, 105, 175, 255 },
+        {  60, 220, 205, 255 }, { 255, 130,  45, 255 }
+    };
+    Rng rng;
+    int i;
+
+    rng_seed(&rng, seed ^ 0xC0F3E771ULL);
+    r->confetti_count = RENDERER_CONFETTI_MAX;
+    for (i = 0; i < r->confetti_count; i++) {
+        ConfettiParticle *p = &r->confetti[i];
+        p->pos.x = (float)rng_unit(&rng) * (float)r->win_w;
+        p->pos.y = -(float)rng_unit(&rng) * (float)r->win_h * 0.8f;
+        p->velocity.x = ((float)rng_unit(&rng) * 2.0f - 1.0f) * 60.0f;
+        p->velocity.y = 80.0f + (float)rng_unit(&rng) * 120.0f;
+        p->life = 2.5f + (float)rng_unit(&rng) * 1.5f;
+        p->angle = (float)rng_unit(&rng) * 360.0f;
+        p->spin = ((float)rng_unit(&rng) * 2.0f - 1.0f) * 240.0f;
+        p->width = 6.0f + (float)rng_unit(&rng) * 7.0f;
+        p->height = 9.0f + (float)rng_unit(&rng) * 9.0f;
+        p->color = colors[rng_range(&rng, 0, (int)(sizeof colors / sizeof colors[0]) - 1)];
+    }
+}
+
 static void init_podium_crowd(Renderer *r)
 {
     static const Vector3 positions[] = {
@@ -119,6 +181,7 @@ void renderer_init(Renderer *r, float pista_cm)
     r->podium_active = 0;
     r->podium_visible = 0;
     r->podium_time = 0.0f;
+    r->confetti_count = 0;
     create_target(r);
     leaf_init(&r->leaf, pista_cm);
     env_init(&r->env, &r->leaf);
@@ -187,6 +250,7 @@ void renderer_update(Renderer *r, const Race *race, float dt)
     }
     crowd_update(&r->crowd, dt);
     crowd_update(&r->podium_crowd, dt);
+    confetti_update(r, dt);
     r->leader_lane = race ? race_leader(race) : 2;
     if (r->cam.shot == SHOT_TRACKING &&
         r->cam.focus_lane >= 0 && r->cam.focus_lane < NUM_CARACOLES) {
@@ -471,6 +535,7 @@ void renderer_draw_frame(Renderer *r)
     blit_world(r);
     draw_sprites_native(r, cam);
     draw_post(r);
+    draw_confetti(r);
 }
 
 void renderer_snail_state(Renderer *r, int caracol, SnailState s, float segundos)
@@ -507,4 +572,5 @@ void renderer_clear_podium(Renderer *r)
 {
     r->podium_active = 0;
     r->podium_visible = 0;
+    r->confetti_count = 0;
 }

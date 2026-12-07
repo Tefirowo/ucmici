@@ -23,6 +23,8 @@
 #ifndef RENDERING_RENDERER_H
 #define RENDERING_RENDERER_H
 
+#include <stdint.h>
+
 #include "raylib.h"
 #include "config.h"
 #include "race/race.h"
@@ -34,6 +36,16 @@
 #include "rendering/snail_actor.h"
 #include "rendering/gnomes.h"
 #include "rendering/crowd.h"
+
+#define RENDERER_CONFETTI_MAX 96
+
+typedef struct {
+    Vector2 pos, velocity;
+    float life;
+    float angle, spin;
+    float width, height;
+    Color color;
+} ConfettiParticle;
 
 typedef struct {
     RenderTexture2D rt;
@@ -56,6 +68,8 @@ typedef struct {
     int   podium_visible;
     int   podium_ids[NUM_CARACOLES];
     float podium_time;
+    ConfettiParticle confetti[RENDERER_CONFETTI_MAX];
+    int   confetti_count;
 } Renderer;
 
 void renderer_init(Renderer *r, float pista_cm);
@@ -72,5 +86,6 @@ void renderer_crowd_mood(Renderer *r, CrowdMood m);
 void renderer_set_debug_bounds(Renderer *r, int enabled);
 void renderer_show_podium(Renderer *r, const Ranking *ranking, int visible);
 void renderer_clear_podium(Renderer *r);
+void renderer_confetti_burst(Renderer *r, uint64_t seed);
 
 #endif
