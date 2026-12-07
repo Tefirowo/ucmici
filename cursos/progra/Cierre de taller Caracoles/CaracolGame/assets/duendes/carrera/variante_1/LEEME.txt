@@ -1,2 +1,0 @@
-Pon aqui: calculando.png, tirando.png, feliz.png, triste.png
-Torso = #ff00ff (el juego usa el color del caracol de cada duende).

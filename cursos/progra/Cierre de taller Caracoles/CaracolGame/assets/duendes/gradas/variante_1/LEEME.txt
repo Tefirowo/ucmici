@@ -1,3 +1,0 @@
-Pon aqui: mirando.png, espectante.png, depie.png, ap1.png, ap2.png
-(variante_2, variante_3... para mas dibujos distintos). Torso = #ff00ff.
-Mientras esta carpeta no tenga PNG se usan placeholders con marco cian.
