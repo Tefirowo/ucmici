@@ -4,14 +4,14 @@
 Pacing pacing_default(void)
 {
     Pacing p;
-    p.intro         = 6.0f;
-    p.roll_windup   = 0.55f;
-    p.roll_reveal   = 0.45f;
+    p.intro         = 9.0f;
+    p.roll_windup   = 1.7f;
+    p.roll_reveal   = 1.2f;
     p.round_summary = 2.0f;
     p.sort_calc     = 3.5f;
     p.podium        = 9.0f;
     p.final_results = 6.0f;
-    p.speed         = 1.0f;
+    p.speed         = 1.5f;
     return p;
 }
 
